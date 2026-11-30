@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:group_app/data/notifiers.dart';
-import 'package:group_app/views/pages/home_page.dart';
-import 'package:group_app/views/pages/profile_page.dart';
-import 'package:group_app/views/widgets/navbar_widget.dart';
+import 'package:group_app/UI/pages/home_page.dart';
+import 'package:group_app/UI/pages/profile_page.dart';
+import 'package:group_app/model/support/extensions/notifiers.dart';
+import 'package:group_app/UI/widgets/navbar_widget.dart';
 
 List<Widget> pages = [HomePage(), ProfilePage()];
 
