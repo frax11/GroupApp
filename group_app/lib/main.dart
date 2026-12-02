@@ -14,20 +14,25 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: "GroupApp",
-      localizationsDelegates: [
-        AppLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-      ],
-      supportedLocales: [Locale('en', 'UK'), Locale('it', 'IT')],
-      debugShowCheckedModeBanner: false,
-      theme: UIThemes.lightTheme,
-      darkTheme: UIThemes.darkTheme,
-      themeMode: themeNotifier.value,
-      home: HomePage(),
+    return ValueListenableBuilder(
+      valueListenable: isDarkModeNotifier,
+      builder: (context, isDarkMode, child) {
+        return MaterialApp(
+          title: "GroupApp",
+          localizationsDelegates: [
+            AppLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+          ],
+          supportedLocales: [Locale('en', 'UK'), Locale('it', 'IT')],
+          debugShowCheckedModeBanner: false,
+          theme: UIThemes.lightTheme,
+          darkTheme: UIThemes.darkTheme,
+          themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
+          home: HomePage(),
+        );
+      },
     );
   }
 }
