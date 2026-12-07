@@ -1,7 +1,16 @@
 {
-  "@@locale": "en translation",
+  "pswSuggestion" : "8 characters length\n1 letters in Upper Case\n1 Special Character (!@#$&.*)\n1 numerals (0-9)",
   "appTitle": "GroupApp",
   "languageSelection": "Select a lenguage:",
   "englishOption": "English",
-  "italianOption": "Italian"
+  "italianOption": "Italian",
+  "submit" : "submit",
+  "email" : "email",
+  "password" : "password",
+  "logInError" : "Text not valid",
+  "name" : "name",
+  "surname" : "surname",
+  "haveAccount" : "click here if you have already one",
+  "notHaveAccount" : "click here if you dont have one"
+  
 }

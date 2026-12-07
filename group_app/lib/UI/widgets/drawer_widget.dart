@@ -1,7 +1,6 @@
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
-import 'package:group_app/UI/pages/home_page.dart';
-import 'package:group_app/l10n/app_localizations.dart';
+import 'package:group_app/model/support/util/notifiers.dart';
 
 class DrawerWidget extends StatelessWidget {
   const DrawerWidget({super.key});
@@ -14,12 +13,18 @@ class DrawerWidget extends StatelessWidget {
           PopupMenuButton(
             itemBuilder: (context) => [
               PopupMenuItem(
-                child: CountryFlag.fromCountryCode("ITA"),
-                onTap: () => (_changeLocale(context, Locale("it"))),
+                child: CountryFlag.fromCountryCode("IT"),
+                onTap: () {
+                  _changeLocale(context, Locale('it', 'IT'));
+                  Navigator.of(context).pop();
+                },
               ),
               PopupMenuItem(
-                child: CountryFlag.fromCountryCode("USA"),
-                onTap: () => (_changeLocale(context, Locale("en"))),
+                child: CountryFlag.fromCountryCode("GB"),
+                onTap: () {
+                  _changeLocale(context, Locale('en', 'UK'));
+                  Navigator.of(context).pop();
+                },
               ),
             ],
             icon: Icon(Icons.language_rounded),
@@ -30,14 +35,6 @@ class DrawerWidget extends StatelessWidget {
   }
 
   void _changeLocale(BuildContext context, Locale newLocale) {
-    Navigator.of(context).pushReplacement(
-      MaterialPageRoute(
-        builder: (BuildContext context) => Localizations.override(
-          context: context,
-          locale: newLocale,
-          child: HomePage(),
-        ),
-      ),
-    );
+    localeNotifier.value = newLocale;
   }
 }

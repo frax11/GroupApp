@@ -9,6 +9,9 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
+  String get pswSuggestion => '8 characters length\n1 letters in Upper Case\n1 Special Character (!@#\$&.*)\n1 numerals (0-9)';
+
+  @override
   String get appTitle => 'GroupApp';
 
   @override
@@ -19,4 +22,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get italianOption => 'Italian';
+
+  @override
+  String get submit => 'submit';
+
+  @override
+  String get email => 'email';
+
+  @override
+  String get password => 'password';
+
+  @override
+  String get logInError => 'Text not valid';
+
+  @override
+  String get name => 'name';
+
+  @override
+  String get surname => 'surname';
+
+  @override
+  String get haveAccount => 'click here if you have already one';
+
+  @override
+  String get notHaveAccount => 'click here if you dont have one';
 }

@@ -1,7 +1,15 @@
 {
-  "@@locale": "it translation",
+  "pswSuggestion" :"8 caratteri\n1 lettera Maiusocla\n1 carattere speciale (!@#$&.*)\n1 numero (0-9)",
   "appTitle": "GroupApp",
   "languageSelection": "Seleziona una lingua:",
   "englishOption": "Inglese",
-  "italianOption": "Italiano"
+  "italianOption": "Italiano",
+  "submit" : "invia",
+  "email" : "email",
+  "password" : "password",
+  "logInError" : "Testo non valido",
+   "name" : "nome",
+  "surname" : "cognome",
+  "haveAccount" : "clicca qua se hai già un account",
+  "notHaveAccount" : "clicca qua se non hai già un account"
 }

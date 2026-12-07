@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:group_app/UI/pages/home_page.dart';
-import 'package:group_app/UI/pages/profile_page.dart';
-import 'package:group_app/model/support/extensions/notifiers.dart';
+import 'package:group_app/UI/pages/home/home_page.dart';
+import 'package:group_app/UI/pages/auth/login_page.dart';
+import 'package:group_app/UI/pages/home/profile_page.dart';
+import 'package:group_app/UI/pages/auth/register_page.dart';
+import 'package:group_app/model/support/util/notifiers.dart';
 import 'package:group_app/UI/widgets/navbar_widget.dart';
 
-List<Widget> pages = [HomePage(), ProfilePage()];
+List<Widget> pages = [HomePage(), ProfilePage(), LoginPage(), RegisterPage()];
 
 class WidgetTree extends StatelessWidget {
   const WidgetTree({super.key});
@@ -12,19 +14,6 @@ class WidgetTree extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('GroupApp'),
-        actions: [
-          IconButton(
-            icon: isDarkModeNotifier.value
-                ? const Icon(Icons.light_mode)
-                : const Icon(Icons.dark_mode),
-            onPressed: () {
-              isDarkModeNotifier.value = !isDarkModeNotifier.value;
-            },
-          ),
-        ],
-      ),
       bottomNavigationBar: const NavbarWidget(),
       body: ValueListenableBuilder(
         valueListenable: selectedIndexNotifier,

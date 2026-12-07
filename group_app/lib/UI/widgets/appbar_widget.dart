@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:group_app/model/support/extensions/notifiers.dart';
+import 'package:group_app/model/support/util/notifiers.dart';
 
-class AppbarWidget extends StatelessWidget {
+class AppbarWidget extends StatelessWidget implements PreferredSizeWidget {
   const AppbarWidget({this.title, super.key});
   final String? title;
 
@@ -24,4 +24,7 @@ class AppbarWidget extends StatelessWidget {
       },
     );
   }
+
+  @override
+  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }
