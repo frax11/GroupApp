@@ -9,7 +9,7 @@ class AppLocalizationsIt extends AppLocalizations {
   AppLocalizationsIt([String locale = 'it']) : super(locale);
 
   @override
-  String get pswSuggestion => '8 caratteri\n1 lettera Maiusocla\n1 carattere speciale (!@#\$&.*)\n1 numero (0-9)';
+  String get pswSuggestion => '8 caratteri\n1 lettera Maiuscola\n1 carattere speciale (!@#\$&.*)\n1 numero (0-9)';
 
   @override
   String get appTitle => 'GroupApp';
@@ -36,10 +36,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get logInError => 'Testo non valido';
 
   @override
-  String get name => 'nome';
-
-  @override
-  String get surname => 'cognome';
+  String get nickname => 'nickname';
 
   @override
   String get haveAccount => 'clicca qua se hai già un account';

@@ -95,79 +95,73 @@ abstract class AppLocalizations {
     Locale('it')
   ];
 
-  /// No description provided for @pswSuggestion.
+  /// Requirements for a valid password
   ///
   /// In en, this message translates to:
   /// **'8 characters length\n1 letters in Upper Case\n1 Special Character (!@#\$&.*)\n1 numerals (0-9)'**
   String get pswSuggestion;
 
-  /// No description provided for @appTitle.
+  /// The application title
   ///
   /// In en, this message translates to:
   /// **'GroupApp'**
   String get appTitle;
 
-  /// No description provided for @languageSelection.
+  /// Prompt asking the user to select a language
   ///
   /// In en, this message translates to:
   /// **'Select a lenguage:'**
   String get languageSelection;
 
-  /// No description provided for @englishOption.
+  /// Label for the English language option
   ///
   /// In en, this message translates to:
   /// **'English'**
   String get englishOption;
 
-  /// No description provided for @italianOption.
+  /// Label for the Italian language option
   ///
   /// In en, this message translates to:
   /// **'Italian'**
   String get italianOption;
 
-  /// No description provided for @submit.
+  /// Label for the submit button
   ///
   /// In en, this message translates to:
   /// **'submit'**
   String get submit;
 
-  /// No description provided for @email.
+  /// Label for the email input
   ///
   /// In en, this message translates to:
   /// **'email'**
   String get email;
 
-  /// No description provided for @password.
+  /// Label for the password input
   ///
   /// In en, this message translates to:
   /// **'password'**
   String get password;
 
-  /// No description provided for @logInError.
+  /// Error shown when login text is invalid
   ///
   /// In en, this message translates to:
   /// **'Text not valid'**
   String get logInError;
 
-  /// No description provided for @name.
+  /// Label for the nickname input
   ///
   /// In en, this message translates to:
-  /// **'name'**
-  String get name;
+  /// **'nickname'**
+  String get nickname;
 
-  /// No description provided for @surname.
-  ///
-  /// In en, this message translates to:
-  /// **'surname'**
-  String get surname;
-
-  /// No description provided for @haveAccount.
+  /// Link for users who already have an account
   ///
   /// In en, this message translates to:
   /// **'click here if you have already one'**
   String get haveAccount;
 
-  /// No description provided for @notHaveAccount.
+  /// Link for users who do not have an account
   ///
   /// In en, this message translates to:
   /// **'click here if you dont have one'**

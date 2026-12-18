@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:group_app/UI/pages/auth/authenication.dart';
 import 'package:group_app/UI/pages/auth/register_page.dart';
 import 'package:group_app/UI/pages/home/home_page.dart';
 import 'package:group_app/UI/widgets/appbar_widget.dart';
 import 'package:group_app/UI/widgets/drawer_widget.dart';
 import 'package:group_app/l10n/app_localizations.dart';
 import 'package:group_app/model/support/util/string_validation.dart';
-import 'package:group_app/services/auth_service.dart';
+import 'package:group_app/services/user_service.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -16,10 +15,11 @@ class LoginPage extends StatefulWidget {
 }
 
 class _LoginPageState extends State<LoginPage> {
-  final AuthService _auth = AuthService();
+  final UserService _auth = UserService();
   final _formGlobalKey = GlobalKey<FormState>();
-  String? email;
-  String? password;
+  String email = "";
+  String password = "";
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -80,11 +80,19 @@ class _LoginPageState extends State<LoginPage> {
                     }
                     setState(() {});
                     _formGlobalKey.currentState!.reset();
-                    await _auth.singIn(this.email!, this.password!, context);
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(builder: (context) => HomePage()),
-                    );
+                    await _auth.signIn(email, password, context).then((value) {
+                      if (value != null) {
+                        if (!context.mounted) {
+                          return;
+                        }
+                        Navigator.push(
+                          context,
+                          MaterialPageRoute<void>(
+                            builder: (context) => HomePage(),
+                          ),
+                        );
+                      }
+                    });
                   },
                   child: Text(AppLocalizations.of(context)!.submit),
                 ),

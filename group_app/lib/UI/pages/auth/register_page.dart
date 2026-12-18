@@ -1,14 +1,11 @@
-import 'dart:io';
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:group_app/UI/pages/auth/login_page.dart';
-import 'package:group_app/UI/pages/home/home_page.dart';
 import 'package:group_app/UI/widgets/appbar_widget.dart';
 import 'package:group_app/UI/widgets/drawer_widget.dart';
 import 'package:group_app/l10n/app_localizations.dart';
 import 'package:group_app/model/support/util/string_validation.dart';
-import 'package:group_app/services/auth_service.dart';
+import 'package:group_app/services/user_service.dart';
 
 class RegisterPage extends StatefulWidget {
   const RegisterPage({super.key});
@@ -18,12 +15,11 @@ class RegisterPage extends StatefulWidget {
 }
 
 class _RegisterPageState extends State<RegisterPage> {
-  final AuthService _auth = AuthService();
+  final UserService _auth = UserService();
   final _formGlobalKey = GlobalKey<FormState>();
-  String? email;
-  String? password;
-  String? name;
-  String? surname;
+  String email = "";
+  String password = "";
+  String nickname = "";
 
   @override
   Widget build(BuildContext context) {
@@ -43,34 +39,17 @@ class _RegisterPageState extends State<RegisterPage> {
                   keyboardType: TextInputType.name,
                   maxLength: 30,
                   decoration: InputDecoration(
-                    label: Text(AppLocalizations.of(context)!.name),
+                    label: Text(AppLocalizations.of(context)!.nickname),
                   ),
-                  validator: (name) {
-                    if (name == null || !name.trim().isValidName) {
+                  validator: (nickname) {
+                    if (nickname == null || !nickname.trim().isValidName) {
                       return AppLocalizations.of(context)!.logInError;
                     }
-                    this.name = name;
+                    this.nickname = nickname;
                     return null;
                   },
                 ),
                 const SizedBox(height: 20),
-                //surname
-                TextFormField(
-                  keyboardType: TextInputType.name,
-                  maxLength: 30,
-                  decoration: InputDecoration(
-                    label: Text(AppLocalizations.of(context)!.surname),
-                  ),
-                  validator: (surname) {
-                    if (surname == null || !surname.trim().isValidSurname) {
-                      return AppLocalizations.of(context)!.logInError;
-                    }
-                    this.surname = surname;
-                    return null;
-                  },
-                ),
-                const SizedBox(height: 20),
-                //email
                 TextFormField(
                   keyboardType: TextInputType.emailAddress,
                   maxLength: 30,
@@ -115,15 +94,25 @@ class _RegisterPageState extends State<RegisterPage> {
                     if (!_formGlobalKey.currentState!.validate()) {
                       return;
                     }
-                    await _auth.register();
+                    setState(() {});
                     _formGlobalKey.currentState!.reset();
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute<void>(builder: (context) => HomePage()),
-                    );
+                    await _auth
+                        .register(email, password, nickname, context)
+                        .then((value) {
+                          if (!context.mounted) {
+                            return;
+                          }
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute<void>(
+                              builder: (context) => LoginPage(),
+                            ),
+                          );
+                        });
                   },
                   child: Text(AppLocalizations.of(context)!.submit),
                 ),
+
                 InkWell(
                   onTap: () {
                     Navigator.pushReplacement(

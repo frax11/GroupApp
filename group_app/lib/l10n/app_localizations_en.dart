@@ -36,10 +36,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logInError => 'Text not valid';
 
   @override
-  String get name => 'name';
-
-  @override
-  String get surname => 'surname';
+  String get nickname => 'nickname';
 
   @override
   String get haveAccount => 'click here if you have already one';

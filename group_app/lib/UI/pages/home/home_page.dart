@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:group_app/UI/widgets/appbar_widget.dart';
 import 'package:group_app/UI/widgets/drawer_widget.dart';
+import 'package:group_app/UI/widgets/navbar_widget.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -13,6 +14,7 @@ class HomePage extends StatelessWidget {
         child: AppbarWidget(title: "HomePage").build(context),
       ),
       drawer: DrawerWidget(),
+      bottomNavigationBar: NavbarWidget(),
 
       body: Column(
         children: [

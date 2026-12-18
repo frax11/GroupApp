@@ -1,6 +1,7 @@
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:group_app/model/support/util/notifiers.dart';
+import 'package:group_app/services/user_service.dart';
 
 class DrawerWidget extends StatelessWidget {
   const DrawerWidget({super.key});
@@ -28,6 +29,12 @@ class DrawerWidget extends StatelessWidget {
               ),
             ],
             icon: Icon(Icons.language_rounded),
+          ),
+          IconButton(
+            onPressed: () async {
+              await UserService().logOut(context);
+            },
+            icon: Icon(Icons.logout_rounded),
           ),
         ],
       ),

@@ -1,15 +1,51 @@
 {
-  "pswSuggestion" :"8 caratteri\n1 lettera Maiusocla\n1 carattere speciale (!@#$&.*)\n1 numero (0-9)",
+  "@@locale": "it",
+  "pswSuggestion": "8 caratteri\n1 lettera Maiuscola\n1 carattere speciale (!@#$&.*)\n1 numero (0-9)",
+  "@pswSuggestion": {
+    "description": "Suggerimento sui requisiti della password"
+  },
   "appTitle": "GroupApp",
+  "@appTitle": {
+    "description": "Titolo dell'applicazione"
+  },
   "languageSelection": "Seleziona una lingua:",
+  "@languageSelection": {
+    "description": "Titolo della selezione della lingua"
+  },
   "englishOption": "Inglese",
+  "@englishOption": {
+    "description": "Opzione per la lingua inglese"
+  },
   "italianOption": "Italiano",
-  "submit" : "invia",
-  "email" : "email",
-  "password" : "password",
-  "logInError" : "Testo non valido",
-   "name" : "nome",
-  "surname" : "cognome",
-  "haveAccount" : "clicca qua se hai già un account",
-  "notHaveAccount" : "clicca qua se non hai già un account"
+  "@italianOption": {
+    "description": "Opzione per la lingua italiana"
+  },
+  "submit": "invia",
+  "@submit": {
+    "description": "Etichetta del pulsante di invio"
+  },
+  "email": "email",
+  "@email": {
+    "description": "Etichetta del campo email"
+  },
+  "password": "password",
+  "@password": {
+    "description": "Etichetta del campo password"
+  },
+  "logInError": "Testo non valido",
+  "@logInError": {
+    "description": "Messaggio mostrato in caso di dati di accesso non validi"
+  },
+  "nickname": "nickname",
+  "@nickname": {
+    "description": "Etichetta del campo nickname"
+  },
+  "haveAccount": "clicca qua se hai già un account",
+  "@haveAccount": {
+    "description": "Link per gli utenti che hanno già un account"
+  },
+  "notHaveAccount": "clicca qua se non hai già un account",
+  "@notHaveAccount": {
+    "description": "Link per gli utenti che non hanno ancora un account"
+  }
 }

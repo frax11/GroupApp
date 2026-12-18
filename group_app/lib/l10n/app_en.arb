@@ -1,16 +1,51 @@
 {
-  "pswSuggestion" : "8 characters length\n1 letters in Upper Case\n1 Special Character (!@#$&.*)\n1 numerals (0-9)",
+  "@@locale": "en",
+  "pswSuggestion": "8 characters length\n1 letters in Upper Case\n1 Special Character (!@#$&.*)\n1 numerals (0-9)",
+  "@pswSuggestion": {
+    "description": "Requirements for a valid password"
+  },
   "appTitle": "GroupApp",
+  "@appTitle": {
+    "description": "The application title"
+  },
   "languageSelection": "Select a lenguage:",
+  "@languageSelection": {
+    "description": "Prompt asking the user to select a language"
+  },
   "englishOption": "English",
+  "@englishOption": {
+    "description": "Label for the English language option"
+  },
   "italianOption": "Italian",
-  "submit" : "submit",
-  "email" : "email",
-  "password" : "password",
-  "logInError" : "Text not valid",
-  "name" : "name",
-  "surname" : "surname",
-  "haveAccount" : "click here if you have already one",
-  "notHaveAccount" : "click here if you dont have one"
-  
+  "@italianOption": {
+    "description": "Label for the Italian language option"
+  },
+  "submit": "submit",
+  "@submit": {
+    "description": "Label for the submit button"
+  },
+  "email": "email",
+  "@email": {
+    "description": "Label for the email input"
+  },
+  "password": "password",
+  "@password": {
+    "description": "Label for the password input"
+  },
+  "logInError": "Text not valid",
+  "@logInError": {
+    "description": "Error shown when login text is invalid"
+  },
+  "nickname": "nickname",
+  "@nickname": {
+    "description": "Label for the nickname input"
+  },
+  "haveAccount": "click here if you have already one",
+  "@haveAccount": {
+    "description": "Link for users who already have an account"
+  },
+  "notHaveAccount": "click here if you dont have one",
+  "@notHaveAccount": {
+    "description": "Link for users who do not have an account"
+  }
 }
