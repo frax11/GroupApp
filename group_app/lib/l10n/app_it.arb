@@ -47,5 +47,36 @@
   "notHaveAccount": "clicca qua se non hai già un account",
   "@notHaveAccount": {
     "description": "Link per gli utenti che non hanno ancora un account"
+  },
+  "sport":"sport",
+  "@sport":{
+    "description": "gruppo per sport"
+  },
+  "study":"studiare",
+  "@study":{
+    "description": "gruppo per studiare"
+  },
+  "hangout":"uscite",
+  "@hangout":{
+    "description": "gruppo per uscite"
+  },
+  "loginError":"Credenziali Errate!",
+  "@loginError":{
+    "description": "Errore generico di Login"
+  }
+  ,
+  "profile":"Profilo",
+  "@profile":{
+    "description": "Profile button Name"
+  }
+  ,
+  "home":"Home",
+  "@home":{
+    "description": "HomePage button Name"
+  }
+  ,
+  "create":"Crea",
+  "@create":{
+    "description": "Create button name"
   }
 }

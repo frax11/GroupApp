@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:group_app/UI/pages/auth/register_page.dart';
-import 'package:group_app/UI/pages/home/home_page.dart';
+import 'package:group_app/UI/pages/wrapper.dart';
 import 'package:group_app/UI/widgets/appbar_widget.dart';
 import 'package:group_app/UI/widgets/drawer_widget.dart';
 import 'package:group_app/l10n/app_localizations.dart';
@@ -38,11 +38,11 @@ class _LoginPageState extends State<LoginPage> {
                   keyboardType: TextInputType.emailAddress,
                   maxLength: 30,
                   decoration: InputDecoration(
-                    label: Text(AppLocalizations.of(context)!.email),
+                    label: Text(AppLocalizations.of(context).email),
                   ),
                   validator: (email) {
                     if (email == null || !email.isValidEmail) {
-                      return AppLocalizations.of(context)!.logInError;
+                      return AppLocalizations.of(context).logInError;
                     }
                     this.email = email;
                     return null;
@@ -55,18 +55,18 @@ class _LoginPageState extends State<LoginPage> {
                   obscureText: true,
                   maxLength: 8,
                   decoration: InputDecoration(
-                    label: Text(AppLocalizations.of(context)!.password),
+                    label: Text(AppLocalizations.of(context).password),
                   ),
                   validator: (password) {
                     if (password == null || !password.isWeakPassword) {
-                      return AppLocalizations.of(context)!.logInError;
+                      return AppLocalizations.of(context).logInError;
                     }
                     this.password = password;
                     return null;
                   },
                 ),
                 Text(
-                  AppLocalizations.of(context)!.pswSuggestion,
+                  AppLocalizations.of(context).pswSuggestion,
                   style: Theme.of(context).textTheme.bodySmall
                       ?.copyWith(color: Colors.grey[700]),
                 ),
@@ -81,20 +81,21 @@ class _LoginPageState extends State<LoginPage> {
                     setState(() {});
                     _formGlobalKey.currentState!.reset();
                     await _auth.signIn(email, password, context).then((value) {
-                      if (value != null) {
+                      if (value != null || value is! Future<Error>) {
                         if (!context.mounted) {
                           return;
                         }
+
                         Navigator.push(
                           context,
                           MaterialPageRoute<void>(
-                            builder: (context) => HomePage(),
+                            builder: (context) => Wrapper(),
                           ),
                         );
                       }
                     });
                   },
-                  child: Text(AppLocalizations.of(context)!.submit),
+                  child: Text(AppLocalizations.of(context).submit),
                 ),
                 InkWell(
                   onTap: () {
@@ -104,7 +105,7 @@ class _LoginPageState extends State<LoginPage> {
                     );
                   },
                   child: Text(
-                    AppLocalizations.of(context)!.notHaveAccount,
+                    AppLocalizations.of(context).notHaveAccount,
                     style: TextStyle(color: Colors.blueAccent),
                   ),
                 ),

@@ -8,7 +8,7 @@
   "@appTitle": {
     "description": "The application title"
   },
-  "languageSelection": "Select a lenguage:",
+  "languageSelection": "Select a language:",
   "@languageSelection": {
     "description": "Prompt asking the user to select a language"
   },
@@ -47,5 +47,36 @@
   "notHaveAccount": "click here if you dont have one",
   "@notHaveAccount": {
     "description": "Link for users who do not have an account"
+  },
+  "sport":"sport",
+  "@sport":{
+    "description": "sport event"
+  },
+  "study":"study",
+  "@study":{
+    "description": "study event"
+  },
+  "hangout":"hangout",
+  "@hangout":{
+    "description": "hangout event"
+  },
+  "loginError":"Wrong Credentials!",
+  "@loginError":{
+    "description": "generic login Error"
+  },
+  "profile":"Profile",
+  "@profile":{
+    "description": "Profile button Name"
   }
+  ,
+  "home":"Home",
+  "@home":{
+    "description": "HomePage button Name"
+  }
+  ,
+  "create":"Create",
+  "@create":{
+    "description": "Create button name"
+  }
+  
 }

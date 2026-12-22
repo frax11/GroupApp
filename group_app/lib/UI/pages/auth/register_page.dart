@@ -1,6 +1,6 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:group_app/UI/pages/auth/login_page.dart';
+import 'package:group_app/UI/pages/wrapper.dart';
 import 'package:group_app/UI/widgets/appbar_widget.dart';
 import 'package:group_app/UI/widgets/drawer_widget.dart';
 import 'package:group_app/l10n/app_localizations.dart';
@@ -39,11 +39,11 @@ class _RegisterPageState extends State<RegisterPage> {
                   keyboardType: TextInputType.name,
                   maxLength: 30,
                   decoration: InputDecoration(
-                    label: Text(AppLocalizations.of(context)!.nickname),
+                    label: Text(AppLocalizations.of(context).nickname),
                   ),
                   validator: (nickname) {
                     if (nickname == null || !nickname.trim().isValidName) {
-                      return AppLocalizations.of(context)!.logInError;
+                      return AppLocalizations.of(context).logInError;
                     }
                     this.nickname = nickname;
                     return null;
@@ -54,11 +54,11 @@ class _RegisterPageState extends State<RegisterPage> {
                   keyboardType: TextInputType.emailAddress,
                   maxLength: 30,
                   decoration: InputDecoration(
-                    label: Text(AppLocalizations.of(context)!.email),
+                    label: Text(AppLocalizations.of(context).email),
                   ),
                   validator: (email) {
                     if (email == null || !email.isValidEmail) {
-                      return AppLocalizations.of(context)!.logInError;
+                      return AppLocalizations.of(context).logInError;
                     }
                     this.email = email;
                     return null;
@@ -71,18 +71,18 @@ class _RegisterPageState extends State<RegisterPage> {
                   obscureText: true,
                   maxLength: 8,
                   decoration: InputDecoration(
-                    label: Text(AppLocalizations.of(context)!.password),
+                    label: Text(AppLocalizations.of(context).password),
                   ),
                   validator: (password) {
                     if (password == null || !password.isWeakPassword) {
-                      return AppLocalizations.of(context)!.logInError;
+                      return AppLocalizations.of(context).logInError;
                     }
                     this.password = password;
                     return null;
                   },
                 ),
                 Text(
-                  AppLocalizations.of(context)!.pswSuggestion,
+                  AppLocalizations.of(context).pswSuggestion,
                   style: Theme.of(context).textTheme.bodySmall
                       ?.copyWith(color: Colors.grey[700]),
                 ),
@@ -105,12 +105,12 @@ class _RegisterPageState extends State<RegisterPage> {
                           Navigator.push(
                             context,
                             MaterialPageRoute<void>(
-                              builder: (context) => LoginPage(),
+                              builder: (context) => Wrapper(),
                             ),
                           );
                         });
                   },
-                  child: Text(AppLocalizations.of(context)!.submit),
+                  child: Text(AppLocalizations.of(context).submit),
                 ),
 
                 InkWell(
@@ -121,7 +121,7 @@ class _RegisterPageState extends State<RegisterPage> {
                     );
                   },
                   child: Text(
-                    AppLocalizations.of(context)!.haveAccount,
+                    AppLocalizations.of(context).haveAccount,
                     style: TextStyle(color: Colors.blueAccent),
                   ),
                 ),

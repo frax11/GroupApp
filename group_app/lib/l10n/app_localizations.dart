@@ -62,15 +62,17 @@ import 'app_localizations_it.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
-  static AppLocalizations? of(BuildContext context) {
-    return Localizations.of<AppLocalizations>(context, AppLocalizations);
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,93 +84,137 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
-    Locale('it')
+    Locale('it'),
   ];
 
-  /// Requirements for a valid password
+  /// Suggerimento sui requisiti della password
   ///
-  /// In en, this message translates to:
-  /// **'8 characters length\n1 letters in Upper Case\n1 Special Character (!@#\$&.*)\n1 numerals (0-9)'**
+  /// In it, this message translates to:
+  /// **'8 caratteri\n1 lettera Maiuscola\n1 carattere speciale (!@#\$&.*)\n1 numero (0-9)'**
   String get pswSuggestion;
 
-  /// The application title
+  /// Titolo dell'applicazione
   ///
-  /// In en, this message translates to:
+  /// In it, this message translates to:
   /// **'GroupApp'**
   String get appTitle;
 
-  /// Prompt asking the user to select a language
+  /// Titolo della selezione della lingua
   ///
-  /// In en, this message translates to:
-  /// **'Select a lenguage:'**
+  /// In it, this message translates to:
+  /// **'Seleziona una lingua:'**
   String get languageSelection;
 
-  /// Label for the English language option
+  /// Opzione per la lingua inglese
   ///
-  /// In en, this message translates to:
-  /// **'English'**
+  /// In it, this message translates to:
+  /// **'Inglese'**
   String get englishOption;
 
-  /// Label for the Italian language option
+  /// Opzione per la lingua italiana
   ///
-  /// In en, this message translates to:
-  /// **'Italian'**
+  /// In it, this message translates to:
+  /// **'Italiano'**
   String get italianOption;
 
-  /// Label for the submit button
+  /// Etichetta del pulsante di invio
   ///
-  /// In en, this message translates to:
-  /// **'submit'**
+  /// In it, this message translates to:
+  /// **'invia'**
   String get submit;
 
-  /// Label for the email input
+  /// Etichetta del campo email
   ///
-  /// In en, this message translates to:
+  /// In it, this message translates to:
   /// **'email'**
   String get email;
 
-  /// Label for the password input
+  /// Etichetta del campo password
   ///
-  /// In en, this message translates to:
+  /// In it, this message translates to:
   /// **'password'**
   String get password;
 
-  /// Error shown when login text is invalid
+  /// Messaggio mostrato in caso di dati di accesso non validi
   ///
-  /// In en, this message translates to:
-  /// **'Text not valid'**
+  /// In it, this message translates to:
+  /// **'Testo non valido'**
   String get logInError;
 
-  /// Label for the nickname input
+  /// Etichetta del campo nickname
   ///
-  /// In en, this message translates to:
+  /// In it, this message translates to:
   /// **'nickname'**
   String get nickname;
 
-  /// Link for users who already have an account
+  /// Link per gli utenti che hanno già un account
   ///
-  /// In en, this message translates to:
-  /// **'click here if you have already one'**
+  /// In it, this message translates to:
+  /// **'clicca qua se hai già un account'**
   String get haveAccount;
 
-  /// Link for users who do not have an account
+  /// Link per gli utenti che non hanno ancora un account
   ///
-  /// In en, this message translates to:
-  /// **'click here if you dont have one'**
+  /// In it, this message translates to:
+  /// **'clicca qua se non hai già un account'**
   String get notHaveAccount;
+
+  /// gruppo per sport
+  ///
+  /// In it, this message translates to:
+  /// **'sport'**
+  String get sport;
+
+  /// gruppo per studiare
+  ///
+  /// In it, this message translates to:
+  /// **'studiare'**
+  String get study;
+
+  /// gruppo per uscite
+  ///
+  /// In it, this message translates to:
+  /// **'uscite'**
+  String get hangout;
+
+  /// Errore generico di Login
+  ///
+  /// In it, this message translates to:
+  /// **'Credenziali Errate!'**
+  String get loginError;
+
+  /// Profile button Name
+  ///
+  /// In it, this message translates to:
+  /// **'Profilo'**
+  String get profile;
+
+  /// HomePage button Name
+  ///
+  /// In it, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// Create button name
+  ///
+  /// In it, this message translates to:
+  /// **'Crea'**
+  String get create;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -177,25 +223,26 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'it'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'it'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'it': return AppLocalizationsIt();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'it':
+      return AppLocalizationsIt();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

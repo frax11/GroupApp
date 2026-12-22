@@ -4,10 +4,13 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:group_app/UI/pages/auth/login_page.dart';
-import 'package:group_app/UI/pages/home/home_page.dart';
 import 'package:group_app/model/objects/user_obj.dart';
+import 'package:group_app/l10n/app_localizations.dart';
 
 class UserService {
+  final _users = FirebaseFirestore.instance.collection('users');
+  final _auth = FirebaseAuth.instance;
+
   UserObj? _userFromDB(User? userData) {
     if (userData == null) {
       return null;
@@ -16,9 +19,7 @@ class UserService {
   }
 
   Stream<UserObj?> get user {
-    return FirebaseAuth.instance.authStateChanges().map(
-      (userData) => _userFromDB(userData),
-    );
+    return _auth.authStateChanges().map((userData) => _userFromDB(userData));
   }
 
   Future signIn(String email, String password, BuildContext context) async {
@@ -27,24 +28,54 @@ class UserService {
         email: email.trim(),
         password: password.trim(),
       );
-    } catch (error) {
+    } on FirebaseAuthException catch (error, stackTrace) {
+      debugPrint('Auth error [${error.code}]: ${error.message}');
+      debugPrint('$stackTrace');
       if (context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error.toString())));
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context).loginError)),
+        );
       }
       return Future.error(error);
+    } catch (error, stackTrace) {
+      debugPrint('Unexpected signIn error: $error');
+      debugPrint('$stackTrace');
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(const SnackBar(content: Text("Error")));
+      }
+      return null;
     }
   }
 
   Future sendResetPassword(String email, BuildContext context) async {
     try {
-      return await FirebaseAuth.instance.sendPasswordResetEmail(email: email);
-    } catch (error) {
+      return await _auth.sendPasswordResetEmail(email: email);
+    } on FirebaseAuthException catch (error, stack) {
       if (context.mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error.toString())));
+            .showSnackBar(SnackBar(content: Text(error.code)));
       }
-      return Future.error(error);
+      return Future.error(error, stack);
+    }
+  }
+
+  Future resetPassword(
+    String code,
+    String newPassword,
+    BuildContext context,
+  ) async {
+    try {
+      return await _auth.confirmPasswordReset(
+        code: code,
+        newPassword: newPassword,
+      );
+    } on FirebaseAuthException catch (error, stack) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(error.code)));
+      }
+      return Future.error(error, stack);
     }
   }
 
@@ -66,13 +97,14 @@ class UserService {
         await user.updateDisplayName(nickname.trim());
         await user.reload();
         final updateuser = credential.user;
+
         await addUser(
           UserObj(
             uid: updateuser!.uid,
             email: updateuser.email,
             nickname: updateuser.displayName,
           ),
-          context,
+          context.mounted ? context : null,
         );
       }
       return credential;
@@ -85,18 +117,23 @@ class UserService {
     }
   }
 
-  Future resetPassword(
-    String code,
-    String newPassword,
-    BuildContext context,
-  ) async {
+  Future addUser(UserObj user, BuildContext? context) async {
     try {
-      return await FirebaseAuth.instance.confirmPasswordReset(
-        code: code,
-        newPassword: newPassword,
-      );
+      await _users.add(user.toMap());
+    } on FirebaseException catch (error, stack) {
+      if (context != null && context.mounted) {
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text(error.code)));
+      }
+      return Future.error(error, stack);
+    }
+  }
+
+  Future setEmail(UserObj user, BuildContext? context) async {
+    try {
+      await _users.doc(user.uid).update({'email': user.email});
     } catch (error) {
-      if (context.mounted) {
+      if (context != null && context.mounted) {
         ScaffoldMessenger.of(context)
             .showSnackBar(SnackBar(content: Text(error.toString())));
       }
@@ -104,43 +141,15 @@ class UserService {
     }
   }
 
-  Future addUser(UserObj user, BuildContext context) async {
+  Future setNickName(UserObj user, BuildContext? context) async {
     try {
-      FirebaseFirestore.instance.collection("users").add(user.toMap());
-    } catch (error) {
-      if (context.mounted) {
+      await _users.doc(user.uid).update({'nickname': user.nickname});
+    } on FirebaseException catch (error, stack) {
+      if (context != null && context.mounted) {
         ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error.toString())));
+            .showSnackBar(SnackBar(content: Text(error.code)));
       }
-      return Future.error(error);
-    }
-  }
-
-  Future setEmail(UserObj user, BuildContext context) async {
-    try {
-      FirebaseFirestore.instance.collection("user").doc(user.uid).update({
-        'email': user.email,
-      });
-    } catch (error) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error.toString())));
-      }
-      return Future.error(error);
-    }
-  }
-
-  Future setNickName(UserObj user, BuildContext context) async {
-    try {
-      FirebaseFirestore.instance.collection("user").doc(user.uid).update({
-        'nickname': user.nickname,
-      });
-    } catch (error) {
-      if (context.mounted) {
-        ScaffoldMessenger.of(context)
-            .showSnackBar(SnackBar(content: Text(error.toString())));
-      }
-      return Future.error(error);
+      return Future.error(error, stack);
     }
   }
 

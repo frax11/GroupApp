@@ -1,8 +1,6 @@
-import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:group_app/UI/pages/auth/login_page.dart';
 import 'package:group_app/UI/pages/wrapper.dart';
 import 'package:group_app/firebase_options.dart';
 import 'package:group_app/l10n/app_localizations.dart';
