@@ -1,9 +1,5 @@
 {
   "@@locale": "en",
-  "pswSuggestion": "8 characters length\n1 letters in Upper Case\n1 Special Character (!@#$&.*)\n1 numerals (0-9)",
-  "@pswSuggestion": {
-    "description": "Requirements for a valid password"
-  },
   "appTitle": "GroupApp",
   "@appTitle": {
     "description": "The application title"
@@ -20,63 +16,132 @@
   "@italianOption": {
     "description": "Label for the Italian language option"
   },
-  "submit": "submit",
+  "submit": "Submit",
   "@submit": {
     "description": "Label for the submit button"
   },
-  "email": "email",
+  "email": "Email",
   "@email": {
     "description": "Label for the email input"
   },
-  "password": "password",
+  "password": "Password",
   "@password": {
     "description": "Label for the password input"
+  },
+  "pswSuggestion": "8 characters length\n1 letter in Upper Case\n1 Special Character (!@#$&.*)\n1 numeral (0-9)",
+  "@pswSuggestion": {
+    "description": "Requirements for a valid password"
   },
   "logInError": "Text not valid",
   "@logInError": {
     "description": "Error shown when login text is invalid"
   },
-  "nickname": "nickname",
+  "loginError": "Wrong credentials!",
+  "@loginError": {
+    "description": "Generic login error"
+  },
+  "nickname": "Nickname",
   "@nickname": {
     "description": "Label for the nickname input"
   },
-  "haveAccount": "click here if you have already one",
+  "haveAccount": "Click here if you already have one",
   "@haveAccount": {
     "description": "Link for users who already have an account"
   },
-  "notHaveAccount": "click here if you dont have one",
+  "notHaveAccount": "Click here if you don't have one",
   "@notHaveAccount": {
     "description": "Link for users who do not have an account"
   },
-  "sport":"sport",
-  "@sport":{
-    "description": "sport event"
+  "login": "Sign in",
+  "@login": {
+    "description": "Login page title"
   },
-  "study":"study",
-  "@study":{
-    "description": "study event"
+  "registration": "Registration",
+  "@registration": {
+    "description": "Registration page title"
   },
-  "hangout":"hangout",
-  "@hangout":{
-    "description": "hangout event"
+  "home": "Home",
+  "@home": {
+    "description": "Home page button name"
   },
-  "loginError":"Wrong Credentials!",
-  "@loginError":{
-    "description": "generic login Error"
-  },
-  "profile":"Profile",
-  "@profile":{
-    "description": "Profile button Name"
-  }
-  ,
-  "home":"Home",
-  "@home":{
-    "description": "HomePage button Name"
-  }
-  ,
-  "create":"Create",
-  "@create":{
+  "create": "Create",
+  "@create": {
     "description": "Create button name"
+  },
+  "profile": "Profile",
+  "@profile": {
+    "description": "Profile button name"
+  },
+  "sport": "Sport",
+  "@sport": {
+    "description": "Sport event category"
+  },
+  "study": "Study",
+  "@study": {
+    "description": "Study event category"
+  },
+  "hangout": "Hangout",
+  "@hangout": {
+    "description": "Hangout event category"
+  },
+  "createEventTitle": "Create event",
+  "@createEventTitle": {
+    "description": "Title for the create event page"
+  },
+  "notAuthenticated": "You must be signed in",
+  "@notAuthenticated": {
+    "description": "Shown when an unauthenticated user tries to create an event"
+  },
+  "eventTitleLabel": "Title",
+  "@eventTitleLabel": {
+    "description": "Label for the event title field"
+  },
+  "eventTitlePreview": "Event title",
+  "@eventTitlePreview": {
+    "description": "Placeholder title in the event card preview"
+  },
+  "eventDescriptionLabel": "Description",
+  "@eventDescriptionLabel": {
+    "description": "Label for the event description field"
+  },
+  "eventDescriptionPreview": "Short description",
+  "@eventDescriptionPreview": {
+    "description": "Placeholder description in the event card preview"
+  },
+  "maxParticipantsLabel": "Max participants",
+  "@maxParticipantsLabel": {
+    "description": "Label for maximum participants input"
+  },
+  "requiredFieldError": "Required field",
+  "@requiredFieldError": {
+    "description": "Validation error for empty required field"
+  },
+  "invalidNumberError": "Enter a valid number",
+  "@invalidNumberError": {
+    "description": "Validation error for invalid participant count"
+  },
+  "dateTimeLabel": "Date and time",
+  "@dateTimeLabel": {
+    "description": "Label for event date and time picker"
+  },
+  "publishButton": "Publish",
+  "@publishButton": {
+    "description": "Button label to publish an event"
+  },
+  "pickOnMap": "Pick on map",
+  "@pickOnMap": {
+    "description": "Button to open the map location picker"
+  },
+  "useCurrentLocation": "Use current location",
+  "@useCurrentLocation": {
+    "description": "Button to fill location with GPS"
+  },
+  "selectedLocationLabel": "Selected place",
+  "@selectedLocationLabel": {
+    "description": "Label for chosen coordinates/place"
+  },
+  "locationRequiredError": "Select a place on the map or enable GPS",
+  "@locationRequiredError": {
+    "description": "Error when neither map pin nor GPS position is available"
   }
-  
 }

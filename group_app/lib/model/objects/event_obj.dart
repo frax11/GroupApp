@@ -6,7 +6,6 @@ class EventObj {
   final String? description;
   final String category;
   final DateTime start;
-  final DateTime end;
   final DateTime? createdAt;
   final GeoPoint? place;
   final List<String>? participants;
@@ -18,7 +17,6 @@ class EventObj {
     this.place,
     this.createdAt,
     required this.start,
-    required this.end,
     required this.category,
     this.description,
     this.participants,
@@ -47,10 +45,6 @@ class EventObj {
       place: rawPlace is GeoPoint ? rawPlace : fallbackPlace,
       createdAt: asDateTime(data['createdAt']),
       start: dateTime ?? DateTime.now(),
-      end:
-          asDateTime(data['end']) ??
-          dateTime ??
-          DateTime.now().add(const Duration(days: 1)),
       maxParticipants: (data['maxParticipants'] as num?)?.toInt(),
       participants: List<String>.from(data['participants'] ?? const []),
     );
@@ -62,7 +56,6 @@ class EventObj {
       'description': description,
       'category': category,
       'dateTime': Timestamp.fromDate(start),
-      'end': Timestamp.fromDate(end),
       'createdAt': createdAt != null
           ? Timestamp.fromDate(createdAt!)
           : FieldValue.serverTimestamp(),

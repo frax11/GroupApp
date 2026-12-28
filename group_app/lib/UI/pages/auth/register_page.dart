@@ -1,3 +1,4 @@
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:group_app/UI/pages/auth/login_page.dart';
 import 'package:group_app/UI/pages/wrapper.dart';
@@ -17,15 +18,58 @@ class RegisterPage extends StatefulWidget {
 class _RegisterPageState extends State<RegisterPage> {
   final UserService _auth = UserService();
   final _formGlobalKey = GlobalKey<FormState>();
-  String email = "";
-  String password = "";
-  String nickname = "";
+  final _nicknameController = TextEditingController();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  bool _isSubmitting = false;
+
+  @override
+  void dispose() {
+    _nicknameController.dispose();
+    _emailController.dispose();
+    _passwordController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (!_formGlobalKey.currentState!.validate()) return;
+
+    setState(() => _isSubmitting = true);
+    try {
+      await _auth.register(
+        _emailController.text.trim(),
+        _passwordController.text,
+        _nicknameController.text.trim(),
+      );
+      if (!mounted) return;
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute<void>(builder: (_) => const Wrapper()),
+      );
+    } on FirebaseAuthException catch (e,stack) {
+      debugPrint(e.code);
+      debugPrintStack(stackTrace: stack);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(SnackBar(content: Text(e.code)));
+    } catch (e,stack) {
+      debugPrint(e.toString());
+      debugPrintStack(stackTrace: stack);
+      if (!mounted) return;
+      ScaffoldMessenger.of(context)
+          .showSnackBar(const SnackBar(content: Text('Error')));
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return Scaffold(
-      appBar: AppbarWidget(title: "Login"),
-      drawer: DrawerWidget(),
+      appBar: AppbarWidget(title: l10n.registration),
+      drawer: const DrawerWidget(),
       body: SingleChildScrollView(
         child: Form(
           key: _formGlobalKey,
@@ -34,95 +78,74 @@ class _RegisterPageState extends State<RegisterPage> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                //name
                 TextFormField(
+                  controller: _nicknameController,
                   keyboardType: TextInputType.name,
                   maxLength: 30,
-                  decoration: InputDecoration(
-                    label: Text(AppLocalizations.of(context).nickname),
-                  ),
-                  validator: (nickname) {
-                    if (nickname == null || !nickname.trim().isValidName) {
-                      return AppLocalizations.of(context).logInError;
+                  decoration: InputDecoration(labelText: l10n.nickname),
+                  validator: (value) {
+                    final text = value?.trim() ?? '';
+                    if (text.isEmpty || !text.isValidName) {
+                      return l10n.logInError;
                     }
-                    this.nickname = nickname;
                     return null;
                   },
                 ),
                 const SizedBox(height: 20),
                 TextFormField(
+                  controller: _emailController,
                   keyboardType: TextInputType.emailAddress,
                   maxLength: 30,
-                  decoration: InputDecoration(
-                    label: Text(AppLocalizations.of(context).email),
-                  ),
-                  validator: (email) {
-                    if (email == null || !email.isValidEmail) {
-                      return AppLocalizations.of(context).logInError;
+                  decoration: InputDecoration(labelText: l10n.email),
+                  validator: (value) {
+                    final text = value?.trim() ?? '';
+                    if (text.isEmpty || !text.isValidEmail) {
+                      return l10n.logInError;
                     }
-                    this.email = email;
                     return null;
                   },
                 ),
                 const SizedBox(height: 20),
-                //password
                 TextFormField(
+                  controller: _passwordController,
                   keyboardType: TextInputType.visiblePassword,
                   obscureText: true,
                   maxLength: 8,
                   decoration: InputDecoration(
-                    label: Text(AppLocalizations.of(context).password),
+                    labelText: l10n.password,
+                    helperText: l10n.pswSuggestion,
                   ),
-                  validator: (password) {
-                    if (password == null || !password.isWeakPassword) {
-                      return AppLocalizations.of(context).logInError;
+                  validator: (value) {
+                    if (value == null || !value.isWeakPassword) {
+                      return l10n.logInError;
                     }
-                    this.password = password;
                     return null;
                   },
                 ),
-                Text(
-                  AppLocalizations.of(context).pswSuggestion,
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: Colors.grey[700]),
-                ),
-                const SizedBox(height: 20),
-                //submit
-                const SizedBox(height: 20),
+                const SizedBox(height: 24),
                 ElevatedButton(
-                  onPressed: () async {
-                    if (!_formGlobalKey.currentState!.validate()) {
-                      return;
-                    }
-                    setState(() {});
-                    _formGlobalKey.currentState!.reset();
-                    await _auth
-                        .register(email, password, nickname, context)
-                        .then((value) {
-                          if (!context.mounted) {
-                            return;
-                          }
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute<void>(
-                              builder: (context) => Wrapper(),
-                            ),
-                          );
-                        });
-                  },
-                  child: Text(AppLocalizations.of(context).submit),
+                  onPressed: _isSubmitting ? null : _submit,
+                  child: _isSubmitting
+                      ? const SizedBox(
+                          width: 18,
+                          height: 18,
+                          child: CircularProgressIndicator(strokeWidth: 2),
+                        )
+                      : Text(l10n.submit),
                 ),
-
+                const SizedBox(height: 12),
                 InkWell(
                   onTap: () {
                     Navigator.pushReplacement(
                       context,
-                      MaterialPageRoute(builder: (context) => LoginPage()),
+                      MaterialPageRoute<void>(
+                        builder: (_) => const LoginPage(),
+                      ),
                     );
                   },
                   child: Text(
-                    AppLocalizations.of(context).haveAccount,
-                    style: TextStyle(color: Colors.blueAccent),
+                    l10n.haveAccount,
+                    style: const TextStyle(color: Colors.blueAccent),
                   ),
                 ),
               ],

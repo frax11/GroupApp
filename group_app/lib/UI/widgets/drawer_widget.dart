@@ -32,7 +32,7 @@ class DrawerWidget extends StatelessWidget {
           ),
           IconButton(
             onPressed: () async {
-              await UserService().logOut(context);
+              await UserService().logOut();
             },
             icon: Icon(Icons.logout_rounded),
           ),

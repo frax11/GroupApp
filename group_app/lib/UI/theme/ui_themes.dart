@@ -1,16 +1,8 @@
 import 'package:flutter/material.dart';
 
+import 'event_card_theme.dart';
+
 class UIThemes {
-  static final ValueNotifier<ThemeMode> themeNotifier = ValueNotifier(
-    ThemeMode.system,
-  );
-
-  static void toggleTheme() {
-    themeNotifier.value = themeNotifier.value == ThemeMode.dark
-        ? ThemeMode.light
-        : ThemeMode.dark;
-  }
-
   static const Color lightPrimary = Color(0xFFF59E0B);
   static const Color lightSecondary = Color(0xFFFCD34D);
   static const Color lightBackground = Color(0xFFFFFBEB);
@@ -38,6 +30,19 @@ class UIThemes {
         : lightGradient;
   }
 
+  static final EventCardTheme _cardExtension = EventCardTheme(
+    radius: BorderRadius.circular(20),
+    height: 170,
+    overlay: (accent, isDark) => LinearGradient(
+      begin: Alignment.topCenter,
+      end: Alignment.bottomCenter,
+      colors: [
+        Colors.black.withValues(alpha: isDark ? 0.35 : 0.15),
+        accent.withValues(alpha: isDark ? 0.75 : 0.65),
+      ],
+    ),
+  );
+
   static ThemeData get lightTheme {
     return ThemeData(
       useMaterial3: true,
@@ -50,6 +55,19 @@ class UIThemes {
         primary: lightPrimary,
         secondary: lightSecondary,
       ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.transparent,
+        foregroundColor: Colors.black87,
+        elevation: 0,
+        centerTitle: true,
+      ),
+      cardTheme: CardThemeData(
+        clipBehavior: Clip.antiAlias,
+        color: lightBackground,
+        elevation: 2,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      extensions: [_cardExtension],
     );
   }
 
@@ -67,6 +85,19 @@ class UIThemes {
         secondary: darkSecondary,
         surface: darkSurface,
       ),
+      appBarTheme: const AppBarTheme(
+        backgroundColor: Colors.transparent,
+        foregroundColor: Colors.white,
+        elevation: 0,
+        centerTitle: true,
+      ),
+      cardTheme: CardThemeData(
+        clipBehavior: Clip.antiAlias,
+        color: darkSurface,
+        elevation: 2,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+      ),
+      extensions: [_cardExtension],
     );
   }
 }

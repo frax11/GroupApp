@@ -4,9 +4,7 @@ import 'package:geolocator/geolocator.dart';
 class LocationService {
   static Future<GeoPoint?> getCurrentPosition() async {
     try {
-      if (!await Geolocator.isLocationServiceEnabled()) {
-        return null;
-      }
+      if (!await Geolocator.isLocationServiceEnabled()) return null;
 
       var perm = await Geolocator.checkPermission();
       if (perm == LocationPermission.denied) {
@@ -17,16 +15,12 @@ class LocationService {
         return null;
       }
 
-      await Geolocator.getCurrentPosition(
-        locationSettings: const LocationSettings(
-          accuracy: LocationAccuracy.high,
-        ),
-      ).then((position) {
-        return GeoPoint(position.latitude, position.longitude);
-      });
+      final pos = await Geolocator.getCurrentPosition(
+        locationSettings: const LocationSettings(accuracy: LocationAccuracy.high),
+      );
+      return GeoPoint(pos.latitude, pos.longitude);
     } catch (_) {
       return null;
     }
-    return null;
   }
 }

@@ -1,82 +1,40 @@
 {
   "@@locale": "it",
-  "pswSuggestion": "8 caratteri\n1 lettera Maiuscola\n1 carattere speciale (!@#$&.*)\n1 numero (0-9)",
-  "@pswSuggestion": {
-    "description": "Suggerimento sui requisiti della password"
-  },
   "appTitle": "GroupApp",
-  "@appTitle": {
-    "description": "Titolo dell'applicazione"
-  },
   "languageSelection": "Seleziona una lingua:",
-  "@languageSelection": {
-    "description": "Titolo della selezione della lingua"
-  },
   "englishOption": "Inglese",
-  "@englishOption": {
-    "description": "Opzione per la lingua inglese"
-  },
   "italianOption": "Italiano",
-  "@italianOption": {
-    "description": "Opzione per la lingua italiana"
-  },
-  "submit": "invia",
-  "@submit": {
-    "description": "Etichetta del pulsante di invio"
-  },
-  "email": "email",
-  "@email": {
-    "description": "Etichetta del campo email"
-  },
-  "password": "password",
-  "@password": {
-    "description": "Etichetta del campo password"
-  },
+  "submit": "Invia",
+  "email": "Email",
+  "password": "Password",
+  "pswSuggestion": "8 caratteri\n1 lettera maiuscola\n1 carattere speciale (!@#$&.*)\n1 numero (0-9)",
   "logInError": "Testo non valido",
-  "@logInError": {
-    "description": "Messaggio mostrato in caso di dati di accesso non validi"
-  },
-  "nickname": "nickname",
-  "@nickname": {
-    "description": "Etichetta del campo nickname"
-  },
-  "haveAccount": "clicca qua se hai già un account",
-  "@haveAccount": {
-    "description": "Link per gli utenti che hanno già un account"
-  },
-  "notHaveAccount": "clicca qua se non hai già un account",
-  "@notHaveAccount": {
-    "description": "Link per gli utenti che non hanno ancora un account"
-  },
-  "sport":"sport",
-  "@sport":{
-    "description": "gruppo per sport"
-  },
-  "study":"studiare",
-  "@study":{
-    "description": "gruppo per studiare"
-  },
-  "hangout":"uscite",
-  "@hangout":{
-    "description": "gruppo per uscite"
-  },
-  "loginError":"Credenziali Errate!",
-  "@loginError":{
-    "description": "Errore generico di Login"
-  }
-  ,
-  "profile":"Profilo",
-  "@profile":{
-    "description": "Profile button Name"
-  }
-  ,
-  "home":"Home",
-  "@home":{
-    "description": "HomePage button Name"
-  }
-  ,
-  "create":"Crea",
-  "@create":{
-    "description": "Create button name"
-  }
+  "loginError": "Credenziali errate!",
+  "nickname": "Nickname",
+  "haveAccount": "Clicca qui se hai già un account",
+  "notHaveAccount": "Clicca qui se non hai un account",
+  "login": "Accedi",
+  "registration": "Registrazione",
+  "home": "Home",
+  "create": "Crea",
+  "profile": "Profilo",
+  "sport": "Sport",
+  "study": "Studio",
+  "hangout": "Uscite",
+  "createEventTitle": "Crea evento",
+  "notAuthenticated": "Devi essere autenticato",
+  "eventTitleLabel": "Titolo",
+  "eventTitlePreview": "Titolo evento",
+  "eventDescriptionLabel": "Descrizione",
+  "eventDescriptionPreview": "Descrizione breve",
+  "maxParticipantsLabel": "Max partecipanti",
+  "requiredFieldError": "Campo obbligatorio",
+  "invalidNumberError": "Inserisci un numero valido",
+  "dateTimeLabel": "Data e ora",
+  "publishButton": "Pubblica",
+  "pickOnMap": "Scegli su mappa",
+  "useCurrentLocation": "Usa posizione attuale",
+  "selectedLocationLabel": "Luogo selezionato",
+  "locationRequiredError": "Scegli un luogo sulla mappa o attiva il GPS",
+
 }
