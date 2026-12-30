@@ -5,6 +5,7 @@ import 'package:group_app/UI/widgets/appbar_widget.dart';
 import 'package:group_app/l10n/app_localizations.dart';
 import 'package:group_app/model/objects/event_obj.dart';
 import 'package:group_app/model/support/util/event_Enum.dart';
+import 'package:group_app/model/support/util/notification_service.dart';
 import 'package:group_app/services/event_service.dart';
 
 class EventDetailPage extends StatefulWidget {
@@ -20,11 +21,34 @@ class _EventDetailPageState extends State<EventDetailPage> {
   final _eventService = EventService();
   bool _busy = false;
 
-  Future<void> _toggleJoin(String uid, bool joined, bool isFull) async {
+  void _showError(Object error) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text('$error')),
+    );
+  }
+
+  Future<void> _toggleJoin(
+      String uid,
+      bool joined,
+      bool isFull,
+      EventObj event,
+      ) async {
     if (_busy || (!joined && isFull)) return;
     setState(() => _busy = true);
     try {
       await _eventService.toggleParticipant(widget.eventId, uid, joined);
+      if (joined) {
+        await NotificationService.instance.cancelEventReminder(widget.eventId);
+      } else {
+        await NotificationService.instance.scheduleEventReminder(
+          eventId: widget.eventId,
+          title: event.title,
+          eventStart: event.start,
+        );
+      }
+    } catch (e) {
+      _showError(e);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -35,6 +59,8 @@ class _EventDetailPageState extends State<EventDetailPage> {
     setState(() => _busy = true);
     try {
       await _eventService.toggleFollower(widget.eventId, uid, following);
+    } catch (e) {
+      _showError(e);
     } finally {
       if (mounted) setState(() => _busy = false);
     }
@@ -45,29 +71,44 @@ class _EventDetailPageState extends State<EventDetailPage> {
     final l10n = AppLocalizations.of(context);
     final uid = FirebaseAuth.instance.currentUser?.uid;
 
-    return Scaffold(
-      appBar: AppbarWidget(title: l10n.home),
-      body: StreamBuilder<DocumentSnapshot<Map<String,dynamic>>>(
-      stream: _eventService.streamEventDoc(widget.eventId),
-      builder: (context, snapshot) {
-        if (snapshot.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        final data = snapshot.data?.data();
-        if (data == null) {
-          return Center(child: Text(l10n.eventDescriptionPreview));
-        }
+    return StreamBuilder<DocumentSnapshot<Map<String,dynamic>>>(
+    stream: _eventService.streamEventDoc(widget.eventId),
+    builder: (context, snapshot) {
+      if (snapshot.connectionState == ConnectionState.waiting) {
+        return Scaffold(
+          appBar: AppbarWidget(title: l10n.appTitle),
+          body: const Center(child: CircularProgressIndicator()),
+        );
+      }
 
-        final event = EventObj.fromMap(snapshot.data!.id, data);
-        final cat = EventEnum.fromString(event.category);
-        final participants = event.participants ?? const <String>[];
-        final followers = List<String>.from(data['followers'] ?? const []);
-        final joined = uid != null && participants.contains(uid);
-        final following = uid != null && followers.contains(uid);
-        final maxP = event.maxParticipants ?? 0;
-        final isFull = maxP > 0 && participants.length >= maxP;
+      if (snapshot.hasError) {
+        return Scaffold(
+          appBar: AppbarWidget(title: l10n.appTitle),
+          body: Center(child: Text('${snapshot.error}')),
+        );
+      }
 
-        return ListView(
+      final doc = snapshot.data;
+      final data = doc?.data();
+      if (doc == null || data == null) {
+        return Scaffold(
+          appBar: AppbarWidget(title: l10n.appTitle),
+          body: Center(child: Text(l10n.eventDescriptionPreview)),
+        );
+      }
+
+      final event = EventObj.fromMap(doc.id, data);
+      final cat = EventEnum.fromString(event.category);
+      final participants = event.participants ?? const <String>[];
+      final followers = List<String>.from(data['followers'] ?? const []);
+      final joined = uid != null && participants.contains(uid);
+      final following = uid != null && followers.contains(uid);
+      final maxP = event.maxParticipants ?? 0;
+      final isFull = maxP > 0 && participants.length >= maxP;
+
+      return Scaffold(
+        appBar: AppbarWidget(title: event.title.isEmpty ? l10n.appTitle : event.title),
+        body: ListView(
           padding: const EdgeInsets.all(16),
           children: [
             ClipRRect(
@@ -77,7 +118,12 @@ class _EventDetailPageState extends State<EventDetailPage> {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    Image.asset(cat.assetPath, fit: BoxFit.cover),
+                    Image.asset(
+                      cat.assetPath,
+                      fit: BoxFit.cover,
+                      errorBuilder: (_, error, _) =>
+                      const Center(child: Icon(Icons.broken_image)),
+                    ),
                     const DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
@@ -147,7 +193,7 @@ class _EventDetailPageState extends State<EventDetailPage> {
                     child: FilledButton.icon(
                       onPressed: _busy || (!joined && isFull)
                           ? null
-                          : () => _toggleJoin(uid, joined, isFull),
+                          : () => _toggleJoin(uid, joined, isFull, event),
                       icon: Icon(joined ? Icons.check : Icons.group_add),
                       label: Text(l10n.submit),
                     ),
@@ -163,9 +209,9 @@ class _EventDetailPageState extends State<EventDetailPage> {
                 ],
               ),
           ],
-        );
-      },
-      ),
+        ),
+      );
+    },
     );
   }
 }

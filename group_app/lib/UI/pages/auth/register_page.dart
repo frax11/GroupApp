@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:group_app/UI/pages/auth/authentication_wrapper.dart';
 import 'package:group_app/UI/pages/auth/login_page.dart';
-import 'package:group_app/UI/pages/wrapper.dart';
 import 'package:group_app/UI/widgets/appbar_widget.dart';
 import 'package:group_app/UI/widgets/drawer_widget.dart';
 import 'package:group_app/l10n/app_localizations.dart';
@@ -44,7 +44,7 @@ class _RegisterPageState extends State<RegisterPage> {
       if (!mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute<void>(builder: (_) => const Wrapper()),
+        MaterialPageRoute<void>(builder: (_) => const AuthenticationWrapper()),
       );
     } on FirebaseAuthException catch (e,stack) {
       debugPrint(e.code);
@@ -85,7 +85,7 @@ class _RegisterPageState extends State<RegisterPage> {
                   decoration: InputDecoration(labelText: l10n.nickname),
                   validator: (value) {
                     final text = value?.trim() ?? '';
-                    if (text.isEmpty || !text.isValidName) {
+                    if (text.isEmpty || !text.isValidNickName) {
                       return l10n.logInError;
                     }
                     return null;

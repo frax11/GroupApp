@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'event_card_theme.dart';
 
 class UIThemes {
@@ -43,7 +42,7 @@ class UIThemes {
     ),
   );
 
-  static ThemeData get lightTheme {
+  static ThemeData? get lightTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
@@ -71,7 +70,7 @@ class UIThemes {
     );
   }
 
-  static ThemeData get darkTheme {
+  static ThemeData? get darkTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: Brightness.dark,

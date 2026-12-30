@@ -35,6 +35,5 @@
   "pickOnMap": "Scegli su mappa",
   "useCurrentLocation": "Usa posizione attuale",
   "selectedLocationLabel": "Luogo selezionato",
-  "locationRequiredError": "Scegli un luogo sulla mappa o attiva il GPS",
-
+  "locationRequiredError": "Scegli un luogo sulla mappa o attiva il GPS"
 }

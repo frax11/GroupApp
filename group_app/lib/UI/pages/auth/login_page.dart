@@ -1,7 +1,7 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:group_app/UI/pages/auth/authentication_wrapper.dart';
 import 'package:group_app/UI/pages/auth/register_page.dart';
-import 'package:group_app/UI/pages/wrapper.dart';
 import 'package:group_app/UI/widgets/appbar_widget.dart';
 import 'package:group_app/UI/widgets/drawer_widget.dart';
 import 'package:group_app/l10n/app_localizations.dart';
@@ -41,7 +41,7 @@ class _LoginPageState extends State<LoginPage> {
       if (!mounted) return;
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute<void>(builder: (context) => const Wrapper()),
+        MaterialPageRoute<void>(builder: (context) => const AuthenticationWrapper()),
       );
     } on FirebaseAuthException catch(e,stack) {
       debugPrint(e.code);

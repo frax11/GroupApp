@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:group_app/UI/pages/home/create_event_page.dart';
+import 'package:group_app/UI/pages/event/create_event_page.dart';
 import 'package:group_app/l10n/app_localizations.dart';
 import 'package:group_app/model/support/util/notifiers.dart';
 
 class NavbarWidget extends StatelessWidget {
   const NavbarWidget({super.key});
+
+  static const int createIndex = 2;
 
   @override
   Widget build(BuildContext context) {
@@ -13,17 +15,18 @@ class NavbarWidget extends StatelessWidget {
     return ValueListenableBuilder<int>(
       valueListenable: selectedIndexNotifier,
       builder: (context, selectedIndex, _) {
+        final safeIndex = selectedIndex.clamp(0, 3);
+
         return NavigationBar(
-          selectedIndex: selectedIndex,
+          selectedIndex: safeIndex,
           onDestinationSelected: (index) async {
-            if (index == 1) {
-              final previousIndex = selectedIndexNotifier.value;
+            if (index == createIndex) {
+              final previousIndex = safeIndex;
               await Navigator.of(context).push<bool>(
                 MaterialPageRoute(builder: (_) => const CreateEventPage()),
               );
               if (!context.mounted) return;
-              selectedIndexNotifier.value =
-              previousIndex == 1 ? 0 : previousIndex;
+              selectedIndexNotifier.value = previousIndex;
               return;
             }
             selectedIndexNotifier.value = index;
@@ -33,6 +36,11 @@ class NavbarWidget extends StatelessWidget {
               icon: const Icon(Icons.explore_outlined),
               selectedIcon: const Icon(Icons.explore_rounded),
               label: l10n.home,
+            ),
+            NavigationDestination(
+              icon: const Icon(Icons.dashboard_outlined),
+              selectedIcon: const Icon(Icons.dashboard_rounded),
+              label: 'Dashboard',
             ),
             NavigationDestination(
               icon: const Icon(Icons.add_circle_outline),

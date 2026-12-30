@@ -1,20 +1,21 @@
 import 'package:flutter/material.dart';
-class EventCardTheme extends ThemeExtension<EventCardTheme> {
-  final BorderRadius radius;
-  final double height;
-  final LinearGradient Function(Color accent, bool isDark) overlay;
 
+class EventCardTheme extends ThemeExtension<EventCardTheme> {
   const EventCardTheme({
     required this.radius,
     required this.height,
     required this.overlay,
   });
 
+  final BorderRadius radius;
+  final double height;
+  final Gradient Function(Color accent, bool isDark) overlay;
+
   @override
   EventCardTheme copyWith({
     BorderRadius? radius,
     double? height,
-    LinearGradient Function(Color accent, bool isDark)? overlay,
+    Gradient Function(Color accent, bool isDark)? overlay,
   }) {
     return EventCardTheme(
       radius: radius ?? this.radius,
@@ -24,5 +25,12 @@ class EventCardTheme extends ThemeExtension<EventCardTheme> {
   }
 
   @override
-  EventCardTheme lerp(ThemeExtension<EventCardTheme>? other, double t) => this;
+  EventCardTheme lerp(ThemeExtension<EventCardTheme>? other, double t) {
+    if (other is! EventCardTheme) return this;
+    return EventCardTheme(
+      radius: BorderRadius.lerp(radius, other.radius, t) ?? radius,
+      height: height + (other.height - height) * t,
+      overlay: t < 0.5 ? overlay : other.overlay,
+    );
+  }
 }

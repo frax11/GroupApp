@@ -26,17 +26,14 @@ class UserService {
   }
 
   Future<void> resetPassword(String code, String newPassword) {
-    return _auth.confirmPasswordReset(
-      code: code,
-      newPassword: newPassword,
-    );
+    return _auth.confirmPasswordReset(code: code, newPassword: newPassword);
   }
 
   Future<UserCredential> register(
-      String email,
-      String password,
-      String nickname,
-      ) async {
+    String email,
+    String password,
+    String nickname,
+  ) async {
     final cleanNickname = nickname.trim();
     final credential = await _auth.createUserWithEmailAndPassword(
       email: email.trim(),
@@ -65,11 +62,15 @@ class UserService {
   }
 
   Future<void> setEmail(UserObj user) {
-    return _users.doc(user.uid).update({'email': user.email});
+    return _users.doc(user.uid).set({
+      'email': user.email,
+    }, SetOptions(merge: true));
   }
 
   Future<void> setNickName(UserObj user) {
-    return _users.doc(user.uid).update({'nickname': user.nickname});
+    return _users.doc(user.uid).set({
+      'nickname': user.nickname,
+    }, SetOptions(merge: true));
   }
 
   Future<void> logOut() => _auth.signOut();

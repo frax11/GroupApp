@@ -10,6 +10,7 @@ class EventObj {
   final GeoPoint? place;
   final List<String>? participants;
   final int? maxParticipants;
+  String createdBy;
 
   EventObj({
     required this.id,
@@ -21,6 +22,7 @@ class EventObj {
     this.description,
     this.participants,
     this.maxParticipants,
+    required this.createdBy,
   });
 
   factory EventObj.fromMap(
@@ -47,6 +49,7 @@ class EventObj {
       start: dateTime ?? DateTime.now(),
       maxParticipants: (data['maxParticipants'] as num?)?.toInt(),
       participants: List<String>.from(data['participants'] ?? const []),
+      createdBy: data['createdBy'],
     );
   }
 
@@ -62,6 +65,7 @@ class EventObj {
       'place': place,
       'participants': participants ?? const <String>[],
       'maxParticipants': maxParticipants,
+      'createdBy' : createdBy,
     };
   }
 }

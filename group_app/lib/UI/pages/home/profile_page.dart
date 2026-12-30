@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:group_app/l10n/app_localizations.dart';
 import 'package:group_app/model/objects/user_obj.dart';
+import 'package:group_app/model/support/util/string_validation.dart';
 import 'package:group_app/services/user_service.dart';
 
 class ProfilePage extends StatefulWidget {
@@ -70,7 +73,7 @@ class _ProfilePageState extends State<ProfilePage> {
   }
 
   Future<void> _saveProfile() async {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     if (!_formKey.currentState!.validate()) return;
 
     final authUser = FirebaseAuth.instance.currentUser;
@@ -96,20 +99,20 @@ class _ProfilePageState extends State<ProfilePage> {
 
       );
 
-      if (_initialEmail != null && newEmail != _initialEmail) {
+      if (_initialEmail != null &&
+          newEmail != _initialEmail &&
+          newEmail.isValidEmail) {
         await authUser.verifyBeforeUpdateEmail(newEmail);
-        if (!mounted) return;
         await _userService.setEmail(
           UserObj(
             uid: authUser.uid,
             email: newEmail,
             nickname: newNickname,
           ),
-
         );
+        if (!mounted) return;
         _initialEmail = newEmail;
       }
-
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text(l10n.submit)),
@@ -126,7 +129,7 @@ class _ProfilePageState extends State<ProfilePage> {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final authUser = FirebaseAuth.instance.currentUser;
 
     if (_loading) {

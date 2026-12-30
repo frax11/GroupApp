@@ -2,23 +2,24 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:group_app/UI/pages/auth/login_page.dart';
-import 'package:group_app/UI/pages/auth/register_page.dart';
-import 'package:group_app/UI/pages/home/home_page.dart';
 import 'package:group_app/UI/pages/home/main_shell.dart';
+import 'package:group_app/l10n/app_localizations.dart';
 
-class Authentication extends StatefulWidget {
-  const Authentication({super.key});
+class AuthenticationWrapper extends StatefulWidget {
+  const AuthenticationWrapper({super.key});
 
   @override
-  State<Authentication> createState() => _AuthenticationState();
+  State<AuthenticationWrapper> createState() => _AuthenticationWrapperState();
 }
 
-class _AuthenticationState extends State<Authentication> {
+class _AuthenticationWrapperState extends State<AuthenticationWrapper> {
   final _authStream = FirebaseAuth.instance.authStateChanges();
   final _users = FirebaseFirestore.instance.collection('users');
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     return StreamBuilder<User?>(
       stream: _authStream,
       builder: (context, authSnapshot) {
@@ -29,8 +30,8 @@ class _AuthenticationState extends State<Authentication> {
         }
 
         if (authSnapshot.hasError) {
-          return const Scaffold(
-            body: Center(child: Text('Errore di autenticazione')),
+          return Scaffold(
+            body: Center(child: Text(l10n.loginError)),
           );
         }
 
@@ -50,20 +51,12 @@ class _AuthenticationState extends State<Authentication> {
           }
 
           if (profileSnapshot.hasError) {
-            return const Scaffold(
-              body: Center(child: Text('Errore lettura profilo')),
+            return Scaffold(
+              body: Center(child: Text(l10n.loginError)),
             );
           }
 
-          final doc = profileSnapshot.data;
-          final nickname = (doc?.data()?['nickname'] as String?)?.trim();
-          final hasProfile =
-              doc != null &&
-                  doc.exists &&
-                  nickname != null &&
-                  nickname.isNotEmpty;
-
-          return hasProfile ? const MainShell() : const RegisterPage();
+          return const MainShell();
         },
         );
       },

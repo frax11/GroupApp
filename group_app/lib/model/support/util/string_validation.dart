@@ -18,13 +18,10 @@ extension StringValidation on String {
     return passwRegex.hasMatch(this);
   }
 
-  bool get isValidName {
-    final nameRegex = RegExp(r"^[a-zA-ZÀ-ÿ]+(?:[ '\-][a-zA-ZÀ-ÿ]+)*$");
-    return nameRegex.hasMatch(this);
+  bool get isValidNickName {
+    final nameRegex = RegExp(r"^[a-zA-ZÀ-ÿ0-9._-]{3,20}$");
+    return nameRegex.hasMatch(trim());
   }
 
-  bool get isValidSurname {
-    final surnameRegex = RegExp(r"^[a-zA-ZÀ-ÿ]+(?:[ '\-][a-zA-ZÀ-ÿ]+)*$");
-    return surnameRegex.hasMatch(this);
-  }
+
 }

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:group_app/l10n/app_localizations.dart';
 
 enum EventEnum {
@@ -40,10 +40,4 @@ enum EventEnum {
         return EventEnum.hangout;
     }
   }
-
-
-
-  }
-
-
-
+}
